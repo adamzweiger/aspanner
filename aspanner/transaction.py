@@ -152,7 +152,7 @@ class Transaction:
 
     def delete(self, table, key_set):
         """Delete one or more table rows."""
-        if not isinstance(key_set, spanner_v1.types.KeySet):
+        if not isinstance(key_set, spanner_v1.keyset.KeySet):
             key_set = spanner_v1.keyset.KeySet(key_set)
         delete = spanner_v1.types.Mutation.Delete(table=table, key_set=key_set._to_pb())
         self.mutations.append(spanner_v1.types.Mutation(delete=delete))
